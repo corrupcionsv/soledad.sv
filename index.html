@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soledad: Reflexiones y Conexiones</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Fondo con imagen grupal */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .background-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #5a6c7d;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        
+        /* Marquee */
+        .marquee {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Secciones */
+        section {
+            margin-bottom: 45px;
+            padding: 40px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        h2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin: 25px 0 18px;
+            text-align: center;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            font-family: 'Verdana', sans-serif;
+            font-size: 1.4rem;
+            color: #764ba2;
+            font-weight: bold;
+            background-color: rgba(118, 75, 162, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .quote {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.5rem;
+            color: #2c5aa0;
+            font-style: italic;
+            text-align: center;
+            margin: 30px auto;
+            padding: 25px;
+            border-left: 5px solid #2c5aa0;
+            background-color: rgba(44, 90, 160, 0.05);
+            border-radius: 0 15px 15px 0;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+        
+        /* Enlaces */
+        .links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .link-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            width: 45%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .link-card h3 {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 12px;
+        }
+        
+        .link-card p {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .link-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .link-card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Video */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin: 30px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 800px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Carrusel */
+        .carousel-section {
+            text-align: center;
+        }
+        
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .carousel-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 18px 22px;
+            cursor: pointer;
+            font-size: 2rem;
+            z-index: 10;
+            transition: background-color 0.3s;
+            border-radius: 50%;
+        }
+        
+        .carousel-control:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .carousel-control.prev {
+            left: 20px;
+        }
+        
+        .carousel-control.next {
+            right: 20px;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .carousel-indicator {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #cbd5e0;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .carousel-indicator.active {
+            background-color: #667eea;
+            transform: scale(1.3);
+        }
+        
+        /* Instrucciones para cargar fotos */
+        .upload-instructions {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .upload-instructions h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .upload-instructions ol {
+            margin-left: 20px;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .upload-instructions li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        /* Sección de contacto */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 30px 0;
+            transition: all 0.4s;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Sección de comentarios */
+        .comments-section {
+            background: linear-gradient(135deg, rgba(255, 126, 95, 0.1) 0%, rgba(254, 180, 123, 0.1) 100%);
+            padding: 45px;
+            border-radius: 20px;
+            border: 2px solid #ff7e5f;
+            text-align: center;
+        }
+        
+        .comment-form {
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            transition: border-color 0.3s;
+            min-height: 150px;
+        }
+        
+        .comment-form textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        .comment-form button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .comment-form button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .comment {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            text-align: left;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .comment-date {
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 15px;
+        }
+        
+        /* Redes sociales */
+        .social-share {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(34, 34, 34, 0.85) 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .tiktok-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+        
+        .tiktok-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px 20px 0 0;
+            color: #4a5568;
+            font-size: 1.1rem;
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Listas */
+        .info-list {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        ul, ol {
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .link-card {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo con imagen grupal -->
+    <div class="background-container">
+        <img src="1.jpg" alt="Fondo grupal">
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>SOLEDAD: Reflexiones y Conexiones</h1>
+            <p class="subtitle">Un espacio para comprender, compartir y superar la sensación de aislamiento</p>
+            <div class="marquee">
+                <marquee behavior="scroll" direction="left">✨ La soledad no es estar solo, es sentirse solo incluso en medio de una multitud ✨ Tu bienestar emocional es importante ✨ Conectemos ✨</marquee>
+            </div>
+        </header>
+        
+        <main>
+            <section>
+                <h2>¿Qué es la Soledad?</h2>
+                <p>La <span class="highlight">soledad</span> es una experiencia humana universal que puede afectar a cualquier persona, independientemente de su edad, género o situación social. No se trata simplemente de estar físicamente solo, sino de una sensación subjetiva de desconexión o aislamiento.</p>
+                
+                <p class="quote">"La soledad es la primera cosa que Dios vio en el hombre que no era buena" - John Milton</p>
+                
+                <p>En nuestra sociedad hiperconectada, paradójicamente, la soledad se ha convertido en una epidemia silenciosa que afecta a millones de personas en todo el mundo. Según estudios recientes, más del 30% de la población en países desarrollados reporta sentirse sola con regularidad.</p>
+                
+                <h3>Tipos de Soledad</h3>
+                <div class="info-list">
+                    <ul>
+                        <li><strong>Soledad emocional:</strong> Surge cuando falta una relación íntima o de apego significativa.</li>
+                        <li><strong>Soledad social:</strong> Ocurre cuando una persona carece de una red social de amigos o conocidos.</li>
+                        <li><strong>Soledad existencial:</strong> Relacionada con preguntas sobre el sentido de la vida y el propósito.</li>
+                        <li><strong>Soledad crónica:</strong> Cuando los sentimientos de soledad persisten durante largos períodos.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Causas y Consecuencias</h2>
+                
+                <h3>Principales Causas</h3>
+                <div class="info-list">
+                    <ol>
+                        <li>Cambios vitales significativos (mudanza, divorcio, pérdida de seres queridos)</li>
+                        <li>Falta de habilidades sociales o timidez extrema</li>
+                        <li>Problemas de salud mental (depresión, ansiedad social)</li>
+                        <li>Estilos de vida modernos (teletrabajo, uso excesivo de tecnología)</li>
+                        <li>Discriminación o exclusión social</li>
+                    </ol>
+                </div>
+                
+                <h3>Consecuencias para la Salud</h3>
+                <p>La soledad prolongada puede tener efectos graves en la salud física y mental:</p>
+                <div class="info-list">
+                    <ul>
+                        <li>Aumento del riesgo de enfermedades cardiovasculares</li>
+                        <li>Deterioro del sistema inmunológico</li>
+                        <li>Mayor probabilidad de desarrollar depresión y ansiedad</li>
+                        <li>Problemas de sueño y alteraciones del apetito</li>
+                        <li>Deterioro cognitivo acelerado en adultos mayores</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Recursos sobre la Soledad</h2>
+                <div class="links">
+                    <div class="link-card">
+                        <h3>Teléfono de la Esperanza</h3>
+                        <p>Organización sin ánimo de lucro que ofrece atención telefónica gratuita y apoyo emocional las 24 horas del día.</p>
+                        <a href="https://www.telefonodelaesperanza.org/" target="_blank">Visitar sitio</a>
+                    </div>
+                    <div class="link-card">
+                        <h3>Salud Mental España</h3>
+                        <p>Confederación que agrupa a asociaciones de personas con problemas de salud mental y sus familiares.</p>
+                        <a href="https://consaludmental.org/" target="_blank">Visitar sitio</a>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Video sobre la Soledad</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/yT01CAWDtGM?si=FPRaVdR_T2Ij6U4i" title="Video sobre la soledad" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p>Este video explora las diferentes dimensiones de la soledad y ofrece perspectivas sobre cómo enfrentarla de manera saludable.</p>
+            </section>
+            
+            <section class="carousel-section">
+                <h2>CARRUSEL DE FOTOS</h2>
+            
+                </div>
+                
+                <div class="carousel-container">
+                    <div class="carousel-inner">
+                        <!-- REEMPLAZA LOS NOMBRES DE ARCHIVO CON TUS PROPIAS IMÁGENES -->
+                        <div class="carousel-item">
+                            <img src="2.jpg" alt="Mi experiencia con la soledad 1">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="3.jpg" alt="Mi experiencia con la soledad 2">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="4.jpg" alt="Mi experiencia con la soledad 3">
+                        </div>
+                    </div>
+                    <button class="carousel-control prev">&#10094;</button>
+                    <button class="carousel-control next">&#10095;</button>
+                    <div class="carousel-indicators">
+                        <div class="carousel-indicator active"></div>
+                        <div class="carousel-indicator"></div>
+                        <div class="carousel-indicator"></div>
+                    </div>
+                </div>
+                
+    
+                
+                <p class="quote">"La soledad es el imperio de la conciencia. Gracias a la soledad, el ser humano puede alcanzar una rara plenitud de sí mismo" - Marguerite Yourcenar</p>
+            </section>
+            
+            <section>
+                <h2>Estrategias para Superar la Soledad</h2>
+                
+                <h3>Consejos Prácticos</h3>
+                <div class="info-list">
+                    <ul>
+                        <li><strong>Reconocer y aceptar:</strong> El primer paso es reconocer que te sientes solo y aceptar que es una emoción humana normal.</li>
+                        <li><strong>Conectar con otros:</strong> Busca actividades grupales que te interesen (clubes, voluntariado, clases).</li>
+                        <li><strong>Limitar el uso de redes sociales:</strong> Las interacciones virtuales no suplen el contacto humano real.</li>
+                        <li><strong>Practicar la autocompasión:</strong> Sé amable contigo mismo y reconoce que todos experimentamos soledad en algún momento.</li>
+                        <li><strong>Buscar ayuda profesional:</strong> Un psicólogo puede proporcionarte herramientas específicas para manejar la soledad.</li>
+                    </ul>
+                </div>
+                
+                <h3>Actividades Recomendadas</h3>
+                <p>Participar en las siguientes actividades puede ayudar a reducir los sentimientos de soledad:</p>
+                <div class="info-list">
+                    <ol>
+                        <li>Voluntariado en organizaciones comunitarias</li>
+                        <li>Unirse a grupos de interés (lectura, senderismo, cocina)</li>
+                        <li>Practicar deportes en equipo o actividades grupales</li>
+                        <li>Asistir a talleres o cursos de desarrollo personal</li>
+                        <li>Participar en grupos de apoyo para personas que experimentan soledad</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section class="contact-section">
+                <h2>¿Necesitas hablar?</h2>
+                <p>Si estás experimentando sentimientos de soledad y necesitas alguien con quien hablar, no dudes en contactarme. A veces, compartir lo que sentimos con otra persona puede marcar la diferencia.</p>
+                <p>Puedes escribirme por WhatsApp para una conversación confidencial y de apoyo.</p>
+                <a href="https://wa.me/50376334551?text=Hola,%20me%20gustaría%20hablar%20sobre%20la%20soledad" class="whatsapp-btn" target="_blank">Chatear por WhatsApp</a>
+                <p><small>Horario de respuesta: Lunes a Viernes de 9:00 a 18:00</small></p>
+            </section>
+            
+            <section class="comments-section">
+                <h2>Comparte tu Experiencia</h2>
+                <p>Tu historia puede ayudar a otros que están pasando por situaciones similares. Comparte tus pensamientos, experiencias o consejos sobre la soledad:</p>
+                
+                <div class="comment-form">
+                    <textarea id="comment-text" rows="5" placeholder="Escribe tu comentario aquí... ¿Cómo has enfrentado la soledad? ¿Qué estrategias te han funcionado?"></textarea>
+                    <button id="submit-comment">Publicar Comentario</button>
+                </div>
+                
+                <div id="comments-container">
+                    <!-- Los comentarios se agregarán aquí dinámicamente -->
+                </div>
+            </section>
+            
+            <div class="social-share">
+                <p>Comparte esta página en TikTok para crear conciencia sobre la soledad y ayudar a otros que puedan estar pasando por lo mismo:</p>
+                <a href="https://www.tiktok.com/@mancia_9?_r=1&_t=ZM-91BpouYZEjI" class="tiktok-btn" target="_blank">Sígueme en TikTok</a>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Página web creada para reflexionar sobre la soledad y fomentar conexiones significativas</p>
+            <p>Recuerda: La soledad es temporal y hay esperanza. No estás solo en este sentimiento.</p>
+            <p>&copy; 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Carrusel de imágenes
+        document.addEventListener('DOMContentLoaded', function() {
+            const carouselInner = document.querySelector('.carousel-inner');
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            const prevButton = document.querySelector('.carousel-control.prev');
+            const nextButton = document.querySelector('.carousel-control.next');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            
+            let currentIndex = 0;
+            const totalItems = carouselItems.length;
+            
+            function updateCarousel() {
+                carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // Actualizar indicadores
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Eventos para botones de navegación
+            nextButton.addEventListener('click', function() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            });
+            
+            prevButton.addEventListener('click', function() {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel();
+            });
+            
+            // Eventos para indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function() {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Cambio automático cada 5 segundos
+            setInterval(function() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            }, 5000);
+            
+            // Sistema de comentarios
+            const commentForm = document.querySelector('.comment-form');
+            const commentText = document.getElementById('comment-text');
+            const commentsContainer = document.getElementById('comments-container');
+            
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const text = commentText.value.trim();
+                if (text === '') {
+                    alert('Por favor, escribe un comentario antes de publicar.');
+                    return;
+                }
+                
+                // Crear nuevo comentario
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment';
+                
+                const authorDiv = document.createElement('div');
+                authorDiv.className = 'comment-author';
+                authorDiv.textContent = 'Anónimo';
+                
+                const dateDiv = document.createElement('div');
+                dateDiv.className = 'comment-date';
+                dateDiv.textContent = new Date().toLocaleDateString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const textDiv = document.createElement('div');
+                textDiv.textContent = text;
+                
+                commentDiv.appendChild(authorDiv);
+                commentDiv.appendChild(dateDiv);
+                commentDiv.appendChild(textDiv);
+                
+                // Agregar al inicio de la lista de comentarios
+                commentsContainer.insertBefore(commentDiv, commentsContainer.firstChild);
+                
+                // Limpiar el campo de texto
+                commentText.value = '';
+                
+                // Mostrar mensaje de agradecimiento
+                alert('¡Gracias por compartir tu experiencia! Tu comentario puede ayudar a otros.');
+            });
+        });
+    </script>
+</body>
+</html>
